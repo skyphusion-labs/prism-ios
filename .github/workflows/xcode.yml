@@ -1,0 +1,59 @@
+name: xcode
+
+# Builds the app and the widget with Xcode, archives unsigned, and asserts the privacy manifests
+# reach the archive (prism-ios#82). ci.yml runs swift test on Ubuntu only and cannot see any of this.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xcode-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  xcode-build:
+    name: xcode-build
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Xcode version
+        run: xcodebuild -version
+      # The committed Prism.xcodeproj is used as-is; this repo pins no xcodegen version.
+      - name: Build for iOS Simulator
+        run: |
+          set -euo pipefail
+          xcodebuild -project Prism.xcodeproj -scheme Prism \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - name: Archive for iOS (unsigned)
+        run: |
+          set -euo pipefail
+          xcodebuild -project Prism.xcodeproj -scheme Prism \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Prism.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive 2>&1 | tee "$RUNNER_TEMP/archive.log"
+      - name: Assert privacy manifests are in the archive
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/Prism.xcarchive/Products/Applications/Prism.app"
+          find "$RUNNER_TEMP/Prism.xcarchive" -name PrivacyInfo.xcprivacy
+          test -f "$app/PrivacyInfo.xcprivacy" || { echo "::error::app bundle has no PrivacyInfo.xcprivacy"; exit 1; }
+          test -f "$app/PlugIns/PrismWidget.appex/PrivacyInfo.xcprivacy" || { echo "::error::widget has no PrivacyInfo.xcprivacy"; exit 1; }
+          n=$(find "$RUNNER_TEMP/Prism.xcarchive" -name PrivacyInfo.xcprivacy | wc -l | tr -d ' ')
+          if [ "$n" -lt 2 ]; then echo "::error::found $n manifests, need at least 2"; exit 1; fi
+      # Only warning lines count: the log names the manifest file in ordinary copy steps.
+      - name: Fail on privacy manifest warnings in the build logs
+        run: |
+          set -u
+          if grep -iE 'warning.*(PrivacyInfo|privacy manifest)|(PrivacyInfo|privacy manifest).*warning' \
+            "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/archive.log"; then
+            echo "::error::privacy manifest warning in the xcodebuild output"
+            exit 1
+          fi
+          echo "no privacy manifest warning in the build or archive log"
