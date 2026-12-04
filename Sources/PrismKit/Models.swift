@@ -248,6 +248,9 @@ public struct ModelEntry: Codable, Sendable, Equatable, Identifiable {
   public let capabilities: [String]?
   /// Optional human price snippet for pickers (e.g. "$0.04/image").
   public let priceLabel: String?
+  /// Plane unit rate in micro-USD, with `priceUnit` (`request`, `second`, ...). Not sent by the playground.
+  public let priceMicroUSD: Int?
+  public let priceUnit: String?
 
   public init(
     model: String,
@@ -257,7 +260,9 @@ public struct ModelEntry: Codable, Sendable, Equatable, Identifiable {
     streaming: Bool? = nil,
     group: String? = nil,
     capabilities: [String]? = nil,
-    priceLabel: String? = nil
+    priceLabel: String? = nil,
+    priceMicroUSD: Int? = nil,
+    priceUnit: String? = nil
   ) {
     self.model = model
     self.label = label
@@ -267,10 +272,12 @@ public struct ModelEntry: Codable, Sendable, Equatable, Identifiable {
     self.group = group
     self.capabilities = capabilities
     self.priceLabel = priceLabel
+    self.priceMicroUSD = priceMicroUSD
+    self.priceUnit = priceUnit
   }
 
   private enum CodingKeys: String, CodingKey {
-    case model, id, label, type, provider, streaming, group, capabilities, priceLabel
+    case model, id, label, type, provider, streaming, group, capabilities, priceLabel, priceMicroUSD, priceUnit
   }
 
   public init(from decoder: Decoder) throws {
@@ -292,6 +299,8 @@ public struct ModelEntry: Codable, Sendable, Equatable, Identifiable {
     group = try c.decodeIfPresent(String.self, forKey: .group)
     capabilities = try c.decodeIfPresent([String].self, forKey: .capabilities)
     priceLabel = try c.decodeIfPresent(String.self, forKey: .priceLabel)
+    priceMicroUSD = try c.decodeIfPresent(Int.self, forKey: .priceMicroUSD)
+    priceUnit = try c.decodeIfPresent(String.self, forKey: .priceUnit)
   }
 
   public func encode(to encoder: Encoder) throws {
@@ -304,6 +313,8 @@ public struct ModelEntry: Codable, Sendable, Equatable, Identifiable {
     try c.encodeIfPresent(group, forKey: .group)
     try c.encodeIfPresent(capabilities, forKey: .capabilities)
     try c.encodeIfPresent(priceLabel, forKey: .priceLabel)
+    try c.encodeIfPresent(priceMicroUSD, forKey: .priceMicroUSD)
+    try c.encodeIfPresent(priceUnit, forKey: .priceUnit)
   }
 
   public var isSpendable: Bool {
@@ -583,7 +594,9 @@ public struct ControlPlaneModel: Codable, Sendable, Equatable, Identifiable {
       streaming: streaming,
       group: tier,
       capabilities: caps.isEmpty ? nil : caps,
-      priceLabel: Self.priceSnippet(token: price, unit: unit_price, modality: modality)
+      priceLabel: Self.priceSnippet(token: price, unit: unit_price, modality: modality),
+      priceMicroUSD: unit_price?.micro_usd_per_unit,
+      priceUnit: unit_price?.unit
     )
   }
 

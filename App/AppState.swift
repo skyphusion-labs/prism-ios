@@ -898,14 +898,15 @@ final class AppState: ObservableObject {
   }
 
   /// Unit-price preview for image/video generate (catalog `priceLabel`).
-  func spendPreview(for model: ModelEntry?) -> String? {
-    guard let p = model?.priceLabel, !p.isEmpty else { return nil }
-    if p == "included" { return "Est. cost: included (no unit charge on this plan rate)" }
-    return "Est. cost: \(p) per request (metered after success)"
+  func spendPreview(for model: ModelEntry?, seconds: Int? = nil) -> String? {
+    SpendPreview.text(for: model, seconds: seconds)
   }
 
   var imageSpendPreview: String? { spendPreview(for: selectedImageModel) }
-  var videoSpendPreview: String? { spendPreview(for: selectedVideoModel) }
+  var videoSpendPreview: String? {
+    guard let m = selectedVideoModel else { return nil }
+    return spendPreview(for: m, seconds: VideoDurationCatalog.limits(for: m.model).clamp(videoDurationSeconds))
+  }
 
   /// Re-send the last failed user message (same context + current model).
   func retryLastFailedChat() {
