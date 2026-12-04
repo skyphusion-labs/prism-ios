@@ -1872,7 +1872,6 @@ final class AppState: ObservableObject {
     }
     if selectedSpeechModelId == nil || !speechModels.contains(where: { $0.model == selectedSpeechModelId }) {
       selectedSpeechModelId = speechModels.first(where: { $0.model.contains("aura-2-en") })?.model
-        ?? speechModels.first(where: { $0.model.contains("melotts") })?.model
         ?? speechModels.first?.model
     }
     if selectedSttModelId == nil || !sttModels.contains(where: { $0.model == selectedSttModelId }) {
