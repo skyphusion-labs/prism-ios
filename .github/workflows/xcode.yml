@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Xcode version
         run: xcodebuild -version
       # The committed Prism.xcodeproj is used as-is; this repo pins no xcodegen version.
@@ -51,6 +53,8 @@ jobs:
       - name: Fail on privacy manifest warnings in the build logs
         run: |
           set -u
+          test -s "$RUNNER_TEMP/build.log" || { echo "::error::build.log is missing or empty"; exit 1; }
+          test -s "$RUNNER_TEMP/archive.log" || { echo "::error::archive.log is missing or empty"; exit 1; }
           if grep -iE 'warning.*(PrivacyInfo|privacy manifest)|(PrivacyInfo|privacy manifest).*warning' \
             "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/archive.log"; then
             echo "::error::privacy manifest warning in the xcodebuild output"
