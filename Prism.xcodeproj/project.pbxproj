@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		04B9CBBF92D60EB6483FE5B5 /* LivePCMCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A68163390DA2D20D8511F7 /* LivePCMCapture.swift */; };
+		091DD5E6EF7D6A1DA2F7A424 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1DA0A2D23405AD363B83297F /* PrivacyInfo.xcprivacy */; };
 		14A471A4329F34C152C5D24E /* PrismAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B99FA95732A5A2E189F8BE2D /* PrismAppDelegate.swift */; };
 		15F542070E4ECF32304AE4D4 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC2EA274A0490B6F0DEC5FD /* RootView.swift */; };
 		16D11E1C37D023255B71B397 /* ModelPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80E2E3B365ADCF50760B2280 /* ModelPickerView.swift */; };
@@ -30,6 +31,7 @@
 		B234AD32F35A92438A504CBA /* LicenseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6828C631CAB007C4EDED21 /* LicenseView.swift */; };
 		B9DEEA98E63BEE7F2FC9A6EE /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E02BE541FF59B758F2AECB0 /* SettingsView.swift */; };
 		C6F007D55BBA410ABB9E2DF1 /* PrismApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4115D7B498B51A37C0C1059 /* PrismApp.swift */; };
+		C84E0D94BB5DDBB612B97C81 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = CE61BD6442DCE1439C64585C /* PrivacyInfo.xcprivacy */; };
 		D792430386F27A695D5F9858 /* MoreHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2166C757BF46326F065EC8 /* MoreHubView.swift */; };
 		D7AF72B123245E304C361EC1 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38DDFCFF6BA022D56B751299 /* Haptics.swift */; };
 		DF8F9E7B6ADC379B646D172C /* SessionListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63C1660433159F3E5363F65D /* SessionListView.swift */; };
@@ -64,6 +66,7 @@
 
 /* Begin PBXFileReference section */
 		0044568A64445857E24FD409 /* EnrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnrollView.swift; sourceTree = "<group>"; };
+		1DA0A2D23405AD363B83297F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		20325D4A56CE1D2FAD548CC0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		23A68163390DA2D20D8511F7 /* LivePCMCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivePCMCapture.swift; sourceTree = "<group>"; };
 		25B6C246B14B32BEDBDDC7DE /* MusicGenerateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicGenerateView.swift; sourceTree = "<group>"; };
@@ -77,18 +80,19 @@
 		50D0A77935D1B162F48B0CCA /* PrismWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PrismWidget.entitlements; sourceTree = "<group>"; };
 		63C1660433159F3E5363F65D /* SessionListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionListView.swift; sourceTree = "<group>"; };
 		6E02BE541FF59B758F2AECB0 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		700D7F39C49B7C8408A36FF5 /* prism-ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "prism-ios"; path = .; sourceTree = SOURCE_ROOT; };
 		80E2E3B365ADCF50760B2280 /* ModelPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelPickerView.swift; sourceTree = "<group>"; };
 		8A0D770899DE58CF9B021732 /* PrismWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PrismWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		8DC2EA274A0490B6F0DEC5FD /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		94567EB75BC9121E95247AB1 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		AF2A06FA03AA3BC3922B359C /* AudioRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorder.swift; sourceTree = "<group>"; };
+		700D7F39C49B7C8408A36FF5 /* prism-ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "prism-ios"; path = .; sourceTree = SOURCE_ROOT; };
 		B380EA7A1F0D104D733EB197 /* MediaGenerateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaGenerateView.swift; sourceTree = "<group>"; };
 		B99FA95732A5A2E189F8BE2D /* PrismAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismAppDelegate.swift; sourceTree = "<group>"; };
 		BD8D043C7F09299F5FD7D77C /* BundledLegalText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundledLegalText.swift; sourceTree = "<group>"; };
 		BF2166C757BF46326F065EC8 /* MoreHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreHubView.swift; sourceTree = "<group>"; };
 		C4115D7B498B51A37C0C1059 /* PrismApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismApp.swift; sourceTree = "<group>"; };
 		C53EA09CC97931EB498F64DB /* Prism.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Prism.entitlements; sourceTree = "<group>"; };
+		CE61BD6442DCE1439C64585C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		D66DD4FCC23724E0D8131B20 /* UsageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageView.swift; sourceTree = "<group>"; };
 		DE0FF3705A3645B3B6397E38 /* SpeechGenerateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechGenerateView.swift; sourceTree = "<group>"; };
 		DEB11428DB56B9C2AC9B1168 /* PrismWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismWidget.swift; sourceTree = "<group>"; };
@@ -124,6 +128,7 @@
 			children = (
 				50D0A77935D1B162F48B0CCA /* PrismWidget.entitlements */,
 				DEB11428DB56B9C2AC9B1168 /* PrismWidget.swift */,
+				CE61BD6442DCE1439C64585C /* PrivacyInfo.xcprivacy */,
 			);
 			path = Widget;
 			sourceTree = "<group>";
@@ -152,6 +157,7 @@
 				C4115D7B498B51A37C0C1059 /* PrismApp.swift */,
 				B99FA95732A5A2E189F8BE2D /* PrismAppDelegate.swift */,
 				3F68E37E40EC71808CA5FCDB /* PrismIntents.swift */,
+				1DA0A2D23405AD363B83297F /* PrivacyInfo.xcprivacy */,
 				8DC2EA274A0490B6F0DEC5FD /* RootView.swift */,
 				63C1660433159F3E5363F65D /* SessionListView.swift */,
 				6E02BE541FF59B758F2AECB0 /* SettingsView.swift */,
@@ -187,6 +193,7 @@
 			buildConfigurationList = 953DDB88DADBCD6792ACD827 /* Build configuration list for PBXNativeTarget "PrismWidget" */;
 			buildPhases = (
 				8C628C974D5E5056332FEEBC /* Sources */,
+				52F3C4553F3F7401A7C21368 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -269,6 +276,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				E72183EE09D6643B45C7A504 /* Assets.xcassets in Resources */,
+				091DD5E6EF7D6A1DA2F7A424 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		52F3C4553F3F7401A7C21368 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C84E0D94BB5DDBB612B97C81 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
