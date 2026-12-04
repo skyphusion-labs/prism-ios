@@ -150,7 +150,7 @@ Source: [`prism-control-plane/src/catalog.ts`](https://github.com/skyphusion-lab
 | Live voice / STT stream | 1 |
 | **Total** | **93** |
 
-### Chat (44)
+### Chat (42)
 
 | Model id | Name |
 | --- | --- |
@@ -183,7 +183,6 @@ Source: [`prism-control-plane/src/catalog.ts`](https://github.com/skyphusion-lab
 | `openai/o4-mini` | o4-mini (OpenAI, reasoning) |
 | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | Llama 3.3 70B (fp8) |
 | `@cf/meta/llama-3.2-11b-vision-instruct` | Llama 3.2 11B (vision) |
-| `@cf/meta/llama-3.2-3b-instruct` | Llama 3.2 3B |
 | `@cf/qwen/qwen3-30b-a3b-fp8` | Qwen3 30B MoE |
 | `@cf/qwen/qwq-32b` | QwQ 32B (reasoning) |
 | `@cf/qwen/qwen2.5-coder-32b-instruct` | Qwen2.5 Coder 32B |
@@ -197,9 +196,8 @@ Source: [`prism-control-plane/src/catalog.ts`](https://github.com/skyphusion-lab
 | `google/gemini-3.5-flash` | Gemini 3.5 Flash (Google) |
 | `google/gemini-3.6-flash` | Gemini 3.6 Flash (Google) |
 | `@cf/ibm-granite/granite-4.0-h-micro` | Granite 4.0 Micro (IBM) |
-| `@cf/meta/llama-3.2-1b-instruct` | Llama 3.2 1B (tiny, cheap) |
 
-### Image (21)
+### Image (19)
 
 | Model id | Name |
 | --- | --- |
@@ -222,8 +220,6 @@ Source: [`prism-control-plane/src/catalog.ts`](https://github.com/skyphusion-lab
 | `@cf/black-forest-labs/flux-1-schnell` | FLUX-1 schnell (fast) |
 | `@cf/leonardo/lucid-origin` | Lucid Origin (Leonardo) |
 | `@cf/leonardo/phoenix-1.0` | Phoenix 1.0 (Leonardo) |
-| `@cf/lykon/dreamshaper-8-lcm` | Dreamshaper 8 LCM (fast SD) |
-| `@cf/stabilityai/stable-diffusion-xl-base-1.0` | Stable Diffusion XL (SDXL) |
 
 ### Video (19)
 
@@ -249,21 +245,19 @@ Source: [`prism-control-plane/src/catalog.ts`](https://github.com/skyphusion-lab
 | `vidu/q3-pro` | Vidu Q3 Pro |
 | `vidu/q3-turbo` | Vidu Q3 Turbo |
 
-### Text-to-speech (3)
+### Text-to-speech (2)
 
 | Model id | Name |
 | --- | --- |
 | `@cf/deepgram/aura-2-en` | Aura-2 English (Deepgram) |
 | `@cf/deepgram/aura-2-es` | Aura-2 Spanish (Deepgram) |
-| `@cf/myshell-ai/melotts` | MeloTTS (multilingual) |
 
-### Speech-to-text (4)
+### Speech-to-text (3)
 
 | Model id | Name |
 | --- | --- |
 | `@cf/openai/whisper-large-v3-turbo` | Whisper Large v3 Turbo (best) |
 | `@cf/openai/whisper` | Whisper (general purpose) |
-| `@cf/openai/whisper-tiny-en` | Whisper Tiny EN (fast, beta) |
 | `@cf/deepgram/nova-3` | Deepgram Nova-3 (accurate) |
 
 ### Music (1)

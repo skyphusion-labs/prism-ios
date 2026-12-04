@@ -141,7 +141,7 @@ struct SpeechGenerateView: View {
       Text("Input")
     } footer: {
       Text(
-        "Aura-2 is billed per 1k characters; MeloTTS per audio minute. "
+        "Aura-2 is billed per 1k characters. "
           + "Audio plays when ready; use Stop to halt mid-clip."
       )
     }

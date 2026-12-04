@@ -65,13 +65,13 @@ final class PrismKitTests: XCTestCase {
 
   func testConversationCompactStateRoundTrip() throws {
     let json = """
-    {"summary":"Earlier: user likes cats.","through_turn_index":3,"keep_recent":2,"model":"@cf/meta/llama-3.2-3b-instruct","updated_at":"2026-08-05T12:00:00.000Z"}
+    {"summary":"Earlier: user likes cats.","through_turn_index":3,"keep_recent":2,"model":"@cf/google/gemma-4-26b-a4b-it","updated_at":"2026-08-05T12:00:00.000Z"}
     """.data(using: .utf8)!
     let state = try JSONDecoder().decode(ConversationCompactState.self, from: json)
     XCTAssertEqual(state.summary, "Earlier: user likes cats.")
     XCTAssertEqual(state.through_turn_index, 3)
     XCTAssertEqual(state.keep_recent, 2)
-    XCTAssertEqual(state.model, "@cf/meta/llama-3.2-3b-instruct")
+    XCTAssertEqual(state.model, "@cf/google/gemma-4-26b-a4b-it")
     let encoded = try JSONEncoder().encode(state)
     let again = try JSONDecoder().decode(ConversationCompactState.self, from: encoded)
     XCTAssertEqual(again, state)
