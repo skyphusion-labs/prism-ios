@@ -1,0 +1,85 @@
+name: CodeQL
+
+# Bespoke CodeQL for prism-ios (fc#2921). Not the rendered estate template: it carries a swift leg on
+# macos-latest, which the renderer refuses. The workflow shape, permissions split and gate
+# caller block match fleet-chezmoi system/ci/codeql-standard.yml.
+#
+# WHY THIS FILE EXISTS: GitHub's code_scanning ruleset rule does not apply to merge queue
+# groups and default setup never analyzes the group commit, so a queue group could merge with no
+# CodeQL verdict on the merged result. This workflow answers `merge_group`, and the
+# `codeql-gate` job reads the CodeQL analysis of the exact commit judged (a pull request or a
+# merge group); its context `codeql-gate / gate` is the required check. The caller block is
+# fixed text. Do not add inputs, a token, an environment or an OIDC grant to it.
+#
+# CHECK-NAME DISTINCTNESS (fc#1918): the job name is `CodeQL scan (<language>)`, never
+# `Analyze (<language>)`, which default setup also emits. The job id `analyze` and the category
+# `/language:<language>` key alert continuity; leave them alone.
+#
+# `languages`, PLURAL, in the init step. `language` is silently ignored.
+# Public repo: GitHub-hosted runners only (macos-latest is free on public repos).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+    types: [checks_requested]
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: codeql-prism-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: CodeQL scan (${{ matrix.language }})
+    runs-on: ${{ matrix.runs-on }}
+    timeout-minutes: 45
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: actions
+            build-mode: none
+            runs-on: ubuntu-latest
+          - language: python
+            build-mode: none
+            runs-on: ubuntu-latest
+          - language: swift
+            build-mode: autobuild
+            runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-extended
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: "/language:${{ matrix.language }}"
+
+  codeql-gate:
+    needs: analyze
+    if: always()
+    permissions:
+      security-events: read
+    uses: skyphusion-labs/.github/.github/workflows/codeql-merge-gate-reusable.yml@eb3dec69640a14105bbf450899752e3f55597b78
+    with:
+      languages: actions,python,swift
+      needs-result: ${{ needs.analyze.result }}
